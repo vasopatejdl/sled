@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three sleds, one runner · MEC-E1075 case study</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/deck.css?v=29">
+<link rel="stylesheet" href="css/deck.css?v=33">
 </head>
 <body>
 
@@ -306,11 +306,14 @@
           <li><span data-slot="santa.ranking.4">candidate 5</span></li>
         </ol>
       </div>
-      <p class="small" style="margin:0">Screened, then ranked by <span class="tex">M_{1}</span>. Data: EduPack 2026 R1, Level 3.</p>
+      <p class="small" style="margin:0;font-size:23px">Each bubble is one material. Grey ones failed a screen.</p>
+      <p class="small" style="margin:0;font-size:23px"><b style="color:var(--paper)">Red line:</b> every material on it gives a runner of the same mass. I drew it through titanium, a common aircraft metal. Above it is lighter, below is heavier.</p>
+      <p class="small" style="margin:0;font-size:23px"><b style="color:var(--paper)">Slope ½:</b> <span class="tex">M_{1}</span> squares the fatigue strength, so 100× further right needs only 10× more strength.</p>
     </div>
   </div>
+  <p class="terms-line" style="left:104px;right:auto;width:1260px;bottom:58px"><b>PEEK, epoxy, BMI, polyimide</b>: the plastic that holds the fibres · <b>HS / IM</b>: high-strength / stiffer (intermediate-modulus) carbon fibre · <b>UD</b>: all fibres one way · <b>Prepreg</b>: fibres pre-soaked in resin · <b>Infused</b>: resin added to dry fibres · <b>Woven</b>: fibres in two directions, like cloth. Data: EduPack 2026 R1, Level 3.</p>
   <div class="foot"><span class="n"></span></div>
-  <aside class="notes">First I screen: the material must work at minus 56.5 and needs a minimum fracture toughness, which drops the brittle classes. Then I rank by M1. Here it is on an EduPack chart, Level 3: fatigue strength against modulus times density. Lines of equal M1 have slope one half, and better materials sit above the line. I put the line through titanium. The unidirectional carbon-fibre composites sit highest above it. Aluminium 7075 is far below.</aside>
+  <aside class="notes">First I screen: the material must work at minus 56.5 and needs a minimum fracture toughness, which drops the brittle classes. Those are the grey bubbles. Then I rank by M1. Here it is on an EduPack chart, Level 3: fatigue strength against modulus times density. Every material on the red line gives a runner of the same mass. I drew it through titanium, a common aircraft metal. Above the line is lighter, below is heavier. The line tilts at one half because M1 squares the fatigue strength: a hundred times further right needs only ten times more strength. Only the carbon-fibre composites sit clearly above it. Aluminium 7075 is far below.</aside>
 </section>
 
 <!-- 14 ================================================================ -->
@@ -689,12 +692,12 @@
 
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/three/three.bundle.js"></script>
-<script src="data/results.js?v=29"></script>
-<script src="data/credits.js?v=29"></script>
-<script src="data/charts.js?v=29"></script>
-<script src="js/shaders.js?v=29"></script>
-<script src="js/models.js?v=29"></script>
-<script src="js/world.js?v=29"></script>
-<script src="js/deck.js?v=29"></script>
+<script src="data/results.js?v=33"></script>
+<script src="data/credits.js?v=33"></script>
+<script src="data/charts.js?v=33"></script>
+<script src="js/shaders.js?v=33"></script>
+<script src="js/models.js?v=33"></script>
+<script src="js/world.js?v=33"></script>
+<script src="js/deck.js?v=33"></script>
 </body>
 </html>
