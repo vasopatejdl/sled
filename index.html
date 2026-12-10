@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three sleds, one runner · MEC-E1075 case study</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/deck.css?v=17">
+<link rel="stylesheet" href="css/deck.css?v=19">
 </head>
 <body>
 
@@ -336,7 +336,7 @@
       </dl>
     </div>
   </div>
-  <p class="terms-line"><b>HS</b>: high-strength carbon fibre · <b>UD</b>: unidirectional, all fibres along the runner · <b>Prepreg</b>: pre-impregnated, fibres already soaked in a measured amount of epoxy, supplied on a roll and stored cold.</p>
+  <p class="terms-line"><b>HS</b>: high-strength carbon fibre · <b>UD</b>: unidirectional, all fibres along the runner · <b>Prepreg</b>: pre-impregnated, fibres already soaked in a measured amount of epoxy, supplied on a roll and stored cold · <b>Lay-up</b>: stacking the sheets in a mould by hand · <b>Cure</b>: heating until the resin sets hard · <b>Autoclave</b>: a heated pressure oven.</p>
   <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
   <aside class="notes">The top two are both carbon-fibre prepregs. PEEK ranks first, but its estimated minimum service temperature only just reaches minus 56.5. If I apply the cold screen to the whole range, it drops out, and epoxy with high-strength carbon fibre ranks first. For the same landing a solid runner weighs about five and a half kilos, against 44 in titanium and over 250 in aluminium. Santa needs one sleigh, so I'd lay up the prepreg on a curved mould and cure it in an autoclave.</aside>
 </section>
@@ -373,7 +373,7 @@
   <div class="body" style="grid-template-columns:1fr 330px;gap:40px">
     <div class="derive">
       <div class="row key" data-step="1"><div class="tag">Objective</div><div class="eq"><span class="tex">m = \htmlClass{mk-pre}{\rho\, b}\, \fw{h}\, \htmlClass{mk-L}{L}</span><span class="why">Least mass. Only the depth <span class="tex">h</span> is free.</span></div></div>
-      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max}\sqrt{\pi a} \le \KIc</span><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}}</span><span class="why"><span class="tex">a</span>: depth of a crack started by an ice scratch, assumed 2 mm.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max}\sqrt{\pi a} \le \KIc</span><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}}</span><span class="why"><span class="tex">a</span>: depth of a crack started by an ice scratch, assumed 2 mm, a deep scratch you could miss on the trail. It changes the runner depth, not the index.</span></div></div>
       <div class="row key" data-step="3"><div class="tag">Free variable</div><div class="eq"><span class="tex">\fw{h} \;\ge\; \htmlClass{mk-sub}{\left[\dfrac{3FL\sqrt{\pi a}}{2b\,\KIc}\right]^{1/2}}</span></div></div>
       <div class="row key" data-step="4"><div class="tag">Eliminate</div><div class="eq"><span class="tex">m \;\ge\; \htmlClass{mk-sub}{\underbrace{\left[\tfrac32\,F L^{3} b \sqrt{\pi a}\right]^{1/2}}_{\text{load, size, flaw}}} \cdot \underbrace{\htmlClass{mk-idx}{\mat{\dfrac{\rho}{\KIc^{1/2}}}}}_{\text{material}}</span><span class="why gone">No <span class="tex">h</span> left.</span></div></div>
       <div class="row" data-step="5"><div class="tag">Screen</div><div class="eq" style="min-height:80px"><span class="why" style="max-width:none">Tough at −50 °C, a cold South Pole November.<br>Carbon steel turns brittle in the cold. Aluminium, austenitic stainless steel and wood do not.</span></div></div>
@@ -686,12 +686,12 @@
 
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/three/three.bundle.js"></script>
-<script src="data/results.js?v=17"></script>
-<script src="data/credits.js?v=17"></script>
-<script src="data/charts.js?v=17"></script>
-<script src="js/shaders.js?v=17"></script>
-<script src="js/models.js?v=17"></script>
-<script src="js/world.js?v=17"></script>
-<script src="js/deck.js?v=17"></script>
+<script src="data/results.js?v=19"></script>
+<script src="data/credits.js?v=19"></script>
+<script src="data/charts.js?v=19"></script>
+<script src="js/shaders.js?v=19"></script>
+<script src="js/models.js?v=19"></script>
+<script src="js/world.js?v=19"></script>
+<script src="js/deck.js?v=19"></script>
 </body>
 </html>
