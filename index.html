@@ -351,7 +351,7 @@
     <div class="stack" style="gap:18px">
       <p data-step="1">Sastrugi are ridges of hard snow, carved by the wind.</p>
       <p data-step="2">The loaded sled bridges from crest to crest, all day.</p>
-      <p data-step="3">Ice gouges the runner, so I assume a crack is already there.</p>
+      <p data-step="3">Ice scratches the runner, so I assume a small crack is already there.</p>
       <div data-step="4" class="plain" style="margin-top:2px">
         <div class="fbd" data-kind="bridge" data-free="h" data-support="crest"></div>
         <p class="small" style="margin-top:8px">The same beam, right way up. Santa landed on a hard roof, so <span class="tex">b</span> and <span class="tex">h</span> were both free. On snow the runner must not sink: <span class="tex">F/(bL_{c}) \le p_{\text{snow}}</span> fixes <span class="tex">b</span>. Only <span class="tex">h</span> is free.</p>
@@ -360,7 +360,7 @@
     <figure class="exhibit" data-photo="polar-sastrugi" data-step="1" style="--tilt:2deg;--h:215px;width:340px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
   </div>
   <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
-  <aside class="notes">Now the explorer, quickly. He hauls the sled himself, so he also wants least mass. His worst case is sastrugi: hard ridges of wind-packed snow that the runner has to bridge. Two things change. Santa landed on a hard roof, so the width and depth were both free. On snow the runner must not sink, which fixes the width, so only the depth is free. And ice gouges the runner, so I assume a crack is already there and design so it doesn't grow.</aside>
+  <aside class="notes">Now the explorer, quickly. He hauls the sled himself, so he also wants least mass. His worst case is sastrugi: hard ridges of wind-packed snow that the runner has to bridge. Two things change. Santa landed on a hard roof, so the width and depth were both free. On snow the runner must not sink, which fixes the width, so only the depth is free. And ice scratches the runner, so I assume a small crack is already there and design so it doesn't grow.</aside>
 </section>
 
 <!-- 19 ================================================================ -->
@@ -372,7 +372,7 @@
   <div class="body" style="grid-template-columns:1fr 330px;gap:40px">
     <div class="derive">
       <div class="row key" data-step="1"><div class="tag">Objective</div><div class="eq"><span class="tex">m = \htmlClass{mk-pre}{\rho\, b}\, \fw{h}\, \htmlClass{mk-L}{L}</span><span class="why">Least mass. Only the depth <span class="tex">h</span> is free.</span></div></div>
-      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max}\sqrt{\pi a} \le \KIc</span><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}}</span><span class="why"><span class="tex">a</span>: depth of a gouge from the ice, assumed 2 mm.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max}\sqrt{\pi a} \le \KIc</span><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}}</span><span class="why"><span class="tex">a</span>: depth of a crack started by an ice scratch, assumed 2 mm.</span></div></div>
       <div class="row key" data-step="3"><div class="tag">Free variable</div><div class="eq"><span class="tex">\fw{h} \;\ge\; \htmlClass{mk-sub}{\left[\dfrac{3FL\sqrt{\pi a}}{2b\,\KIc}\right]^{1/2}}</span></div></div>
       <div class="row key" data-step="4"><div class="tag">Eliminate</div><div class="eq"><span class="tex">m \;\ge\; \htmlClass{mk-sub}{\underbrace{\left[\tfrac32\,F L^{3} b \sqrt{\pi a}\right]^{1/2}}_{\text{load, size, flaw}}} \cdot \underbrace{\htmlClass{mk-idx}{\mat{\dfrac{\rho}{\KIc^{1/2}}}}}_{\text{material}}</span><span class="why gone">No <span class="tex">h</span> left.</span></div></div>
       <div class="row" data-step="5"><div class="tag">Screen</div><div class="eq" style="min-height:80px"><span class="why" style="max-width:none">Tough at −50 °C, a cold South Pole November.<br>Carbon steel turns brittle in the cold. Aluminium, austenitic stainless steel and wood do not.</span></div></div>
@@ -382,7 +382,7 @@
     </div>
   </div>
   <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
-  <aside class="notes">Same steps. The constraint is now fracture: a gouge of depth a, about two millimetres, must not grow, so stress times root pi a stays below the fracture toughness. I solve for the depth, put it into the mass, and the index is root fracture toughness over density. Plus the cold screen: ordinary carbon steel turns brittle in the cold; aluminium, stainless steel and wood don't.</aside>
+  <aside class="notes">Same steps. The constraint is now fracture: a crack of depth a, about two millimetres, started by an ice scratch, must not grow, so stress times root pi a stays below the fracture toughness. I solve for the depth, put it into the mass, and the index is root fracture toughness over density. Plus the cold screen: ordinary carbon steel turns brittle in the cold; aluminium, stainless steel and wood don't.</aside>
 </section>
 
 <!-- 20 ================================================================ -->
@@ -533,7 +533,7 @@
       <div><span class="diff">Least mass</span>, at almost any price</div><div><span class="diff">Least mass</span></div><div><span class="diff">Least cost</span></div>
       <div class="rh2">Fails by</div>
       <div><span class="diff">Fatigue</span><span class="small">10<sup>7</sup> landings, safe-life</span></div>
-      <div><span class="diff">Fast fracture</span><span class="small">from a gouge, damage-tolerant</span></div>
+      <div><span class="diff">Fast fracture</span><span class="small">from an ice scratch, damage-tolerant</span></div>
       <div><span class="diff">Yield</span><span class="small">plastic yield</span></div>
       <div class="rh2">Free</div>
       <div><em class="g"><span class="tex">b</span></em> and <em class="g"><span class="tex">h</span></em><span class="small">a roof is hard</span></div>
@@ -649,7 +649,7 @@
       <tr><td>Santa</td><td>Landings</td><td>10<sup>7</sup></td><td><span class="stamp est">Estimate</span></td><td>Fermi estimate: 8 × 10<sup>9</sup> × 0.3 × 0.25 ÷ 2 ÷ 20</td></tr>
       <tr><td>Santa</td><td>Coldest air</td><td>−56.5 °C</td><td><span class="stamp cited">Cited</span></td><td>International Standard Atmosphere (ISO 2533), 11 to 20 km. Cruise height assumed.</td></tr>
       <tr><td>Santa</td><td>Exchange constant α</td><td>huge</td><td><span class="stamp assumed">Assumed</span></td><td>Beyond Ashby's Table 7.1 (spacecraft: 3 000 to 10 000 US$/kg)</td></tr>
-      <tr><td>Explorer</td><td>Gouge depth <i>a</i></td><td>≈ 2 mm</td><td><span class="stamp assumed">Assumed</span></td><td>My assumption</td></tr>
+      <tr><td>Explorer</td><td>Crack depth <i>a</i></td><td>≈ 2 mm</td><td><span class="stamp assumed">Assumed</span></td><td>My assumption</td></tr>
       <tr><td>Explorer</td><td>Coldest service</td><td>≈ −50 °C</td><td><span class="stamp est">Check</span></td><td>South Pole station, November: mean −37 °C, record −55 °C (climate table, Wikipedia)</td></tr>
       <tr><td>Kids</td><td>Speed and radius in the dip</td><td>8 m/s, 5 m</td><td><span class="stamp assumed">Example</span></td><td>My example: load factor 2.3</td></tr>
       <tr><td>Kids</td><td>Coldest service</td><td>≈ −30 °C</td><td><span class="stamp assumed">Assumed</span></td><td>Unsourced: a cold Finnish winter day</td></tr>
