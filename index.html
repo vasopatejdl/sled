@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three sleds, one runner · MEC-E1075 case study</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css?v=13">
+</head>
+<body>
+
+<!-- Shared 2D drawing parts and the photo filters. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arw"   d="M-7 -110 H7 V-40 H22 L0 0 L-22 -40 H-7 Z"/>
+    <path id="arw-s" d="M-6 -74 H6 V-32 H18 L0 0 L-18 -32 H-6 Z"/>
+    <g id="pin"><path class="support" d="M0 0 L26 42 H-26 Z"/><path class="ground" d="M-44 46 H44"/></g>
+    <g id="roller"><path class="support" d="M0 0 L26 34 H-26 Z"/><circle class="support" cx="-14" cy="42" r="7"/><circle class="support" cx="14" cy="42" r="7"/><path class="ground" d="M-44 52 H44"/></g>
+    <g id="lock"><rect x="-9" y="-3" width="18" height="14" fill="#c9d2e0"/><path d="M-5 -3 V-8 A5 5 0 0 1 5 -8 V-3" fill="none" stroke="#c9d2e0" stroke-width="3.4"/></g>
+    <!-- duotone: night blue to paper (plates), sepia black to paper (prints) -->
+    <filter id="duo-night" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".33 .34 .33 0 0  .33 .34 .33 0 0  .33 .34 .33 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0.02 0.10 0.36 0.74 0.97"/><feFuncG type="table" tableValues="0.04 0.14 0.44 0.76 0.95"/><feFuncB type="table" tableValues="0.10 0.26 0.56 0.78 0.89"/></feComponentTransfer>
+    </filter>
+    <filter id="duo-paper" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".33 .34 .33 0 0  .33 .34 .33 0 0  .33 .34 .33 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="table" tableValues="0.07 0.42 0.80 0.97"/><feFuncG type="table" tableValues="0.06 0.38 0.76 0.94"/><feFuncB type="table" tableValues="0.07 0.33 0.66 0.85"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage">
+<canvas id="gl"></canvas>
+
+<!-- 1 ================================================================= -->
+<section class="slide" data-section="intro" data-shot="title" data-title="Title">
+  <div class="titling">
+    <h1>MEC-E1075 Case study</h1>
+    <p class="lead">Sled runner</p>
+    <p class="byline"><span class="by-author" data-slot="author" data-hide-empty></span>10 December 2026</p>
+  </div>
+  <img class="title-sleigh" src="assets/img/santa-sleigh.png" alt="Santa's sleigh">
+  <aside class="notes">Hi. My case study is about one part: the runner of a sled. I did it as a comparative study, on my own, with three versions of the same sled.</aside>
+</section>
+
+<!-- 2 ================================================================= -->
+<section class="slide" data-section="intro" data-shot="part" data-title="The part">
+  <header>
+    <p class="rh">Introduction </p>
+    <h2>The part</h2>
+  </header>
+  <div class="body col-l" style="align-items:start">
+    <div class="stack" style="gap:22px">
+      <p class="lead">I select the material for one part: <strong>the runner</strong>.</p>
+      <p class="lead">A runner is a beam. It has a span <span class="tex">L</span>, a width <span class="tex">b</span> and a depth <span class="tex">h</span>.</p>
+      <p class="lead">Load it too hard and it bends for good, cracks or tires. Which comes first depends on whose sled it is.</p>
+      <div class="fbd" data-kind="bridge" data-free="none" data-still="1" style="width:640px;margin-top:8px"></div>
+    </div>
+    <figure class="exhibit" data-photo="polar-sledge" style="--tilt:2deg;--h:260px;width:420px;justify-self:end;align-self:start;margin-top:-150px"></figure>
+  </div>
+  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <aside class="notes">The runner is the long strip under the sled that slides on the snow. The whole sled stands on it. I model it as a beam with a rectangular section: span L, width b, depth h. That model stays the same for all three sleds, which is what makes them comparable.</aside>
+</section>
+
+<!-- 3 ================================================================= -->
+<section class="slide" data-section="intro" data-shot="lineup" data-title="Three versions">
+  <header>
+    <p class="rh">Introduction </p>
+    <h2>Three versions</h2>
+  </header>
+  <div class="lineup">
+    <div class="who santa" style="left:104px" data-step="1">
+      <h3>Santa's sleigh</h3>
+      <p>It flies and lands on roofs with a heavy man and his presents. Reindeer can pull only so much.</p>
+      <div class="chg">Decided by<b>least mass, at almost any price</b></div>
+    </div>
+    <div class="who explorer" style="left:760px;width:420px" data-step="2">
+      <h3>The explorer's sled</h3>
+      <p>One person hauls it across hard, wind-carved snow. A snapped runner ends the trip.</p>
+      <div class="chg">Decided by<b>−50 °C, and a crack must not grow</b></div>
+    </div>
+    <div class="who kids" style="left:1400px;width:400px" data-step="3">
+      <h3>The kids' sled</h3>
+      <p>One hill, many kids. The more sleds a euro buys, the better.</p>
+      <div class="chg">Decided by<b>cost per sled, 100 000 a year</b></div>
+    </div>
+  </div>
+  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <aside class="notes">The three versions are Santa's sleigh, a polar explorer's sled and a cheap kids' sled. Each one changes a different step of the selection. For Santa it's the objective: what a kilogram is worth. For the explorer it's the constraints: cold and cracks. For the kids it's the batch size, and so the process. I'll go through Santa in detail and the other two quickly.</aside>
+</section>
+
+<!-- 4 ================================================================= -->
+<section class="slide" data-section="santa" data-shot="ridge" data-start="1" data-title="Santa: the load case">
+  <figure class="plate" data-photo="santa-nast" data-until="1"></figure>
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Load case: roof ridge</h2>
+  </header>
+  <div class="body col-l" style="align-items:start">
+    <div class="stack" style="gap:18px">
+      <p data-step="1">Presents go down the chimney. <span class="src" style="white-space:nowrap">Moore, 1823</span></p>
+      <p data-step="2">Chimneys leave the roof near the ridge.</p>
+      <p data-step="3">On the slope a sleigh slides off. Santa must straddle the ridge.</p>
+      <div data-step="4" class="plain" style="margin-top:2px">
+        <div class="fbd" data-kind="ridge" data-free="both" data-support="ridge"></div>
+        <p class="small" style="margin-top:8px">A three-point bend, upside down.</p>
+      </div>
+      <div data-step="5" class="plain kbox">
+        <p><span class="tex">\sigma_{\max} = \dfrac{M_{b}\,(h/2)}{I} = \dfrac{(FL/4)(h/2)}{bh^{3}/12} = \tfrac32\,\dfrac{FL}{bh^{2}}</span></p>
+        <p class="small">In general <span class="tex">\sigma_{\max} = k\,FL/(bh^{2})</span>: here <span class="tex">k = 3/2</span>, two loads give <span class="tex">k = 1</span>, a spread load <span class="tex">k = 3/4</span>. Only the size of the runner changes, not the index.</p>
+      </div>
+    </div>
+    <figure class="exhibit" data-photo="santa-poem" data-step="1" data-until="3" style="--tilt:3deg;--h:215px;width:290px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">Santa's sleigh is the hard one, because it flies and lands on roofs. So where does the load come from? The presents go down the chimney, chimneys sit near the ridge, and on the slope a sleigh would slide off. So Santa parks across the ridge. At every touchdown the ridge pushes up in the middle of the runner and the weight comes down at the ends. That's a beam in three-point bending, upside down. For a load in the middle, the bending moment is FL over four, and with the second moment of area b h cubed over twelve the surface stress is three halves F L over b h squared. In general it's k times F L over b h squared; another load picture only changes k, and that changes the size of the runner, not the index.</aside>
+</section>
+
+<!-- 7 ================================================================= -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-title="Santa: translation">
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Design requirements</h2>
+  </header>
+  <div class="body" style="align-items:start;grid-template-columns:1380px">
+    <table class="t">
+      <tr><th>Function</th><td>Soak up each landing without breaking: a beam that works as a <strong>spring</strong></td></tr>
+      <tr><th>Objective</th><td><strong>Least mass</strong> <span class="tex">m</span><span class="small">Cost is a second objective. It barely counts.</span></td></tr>
+      <tr><th>Constraints</th><td>
+        Last 10<sup>7</sup> landings: <span class="tex">\sigma_{\max} \le \se</span>, the fatigue strength<br>
+        Stay tough at −56.5 °C</td></tr>
+      <tr><th>Free</th><td>Width <em class="g"><span class="tex">b</span></em> and depth <em class="g"><span class="tex">h</span></em>, so the volume <em class="g"><span class="tex">V = bhL</span></em>. And the material.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">Now I put this into the method. Function: the runner absorbs the landing. Objective: least mass, because reindeer can only pull so much. Constraint: the stress stays below the fatigue strength. That's a limit, not a goal. Free variables: the width and the depth, so really the volume.</aside>
+</section>
+
+<!-- 8 ================================================================= -->
+<section class="slide" data-section="santa" data-shot="ridgePress" data-title="Santa: absorbing the landing">
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Landing energy</h2>
+  </header>
+  <div class="body col-r" style="align-items:start">
+    <p class="lead" style="max-width:520px;margin:0">Kinetic energy goes in.<br>The bent runner stores it.</p>
+    <div class="derive compact tight" style="align-self:center">
+      <div class="row" data-step="1"><div class="tag">Energy in</div><div class="eq"><span class="tex">U = \tfrac12 \cdot \tfrac{M}{2}\, v^{2}</span><span class="why">per runner. <span class="tex">M</span>: loaded sleigh. <span class="tex">v</span>: descent speed.</span></div></div>
+      <div class="row" data-step="2"><div class="tag">Bending stress</div><div class="eq"><span class="tex">\sigma_{\max} = \dfrac{3\htmlClass{mk-F}{F}L}{2bh^{2}}</span><span class="why">From the load case, <span class="tex">k = 3/2</span>.</span></div></div>
+      <div class="row" data-step="3"><div class="tag">Deflection</div><div class="eq"><span class="tex">\htmlClass{mk-d}{\delta} = \dfrac{FL^{3}}{48EI} = \dfrac{FL^{3}}{4Ebh^{3}}</span><span class="why">Central load on a simply supported beam.</span></div></div>
+      <div class="row" data-step="4"><div class="tag">Energy stored</div><div class="eq"><span class="tex">U = \tfrac12 F\htmlClass{mk-d}{\delta} = \htmlClass{mk-U}{\dfrac{F^{2}L^{3}}{8Ebh^{3}}}</span></div></div>
+      <div class="row" data-step="5"><div class="tag">Swap force for stress</div><div class="eq"><span class="tex">\htmlClass{mk-F}{F} = \dfrac{2bh^{2}\sigma_{\max}}{3L}\ \Rightarrow\ U = \dfrac{4b^{2}h^{4}\sigma_{\max}^{2}}{9L^{2}}\cdot\dfrac{L^{3}}{8Ebh^{3}} = \htmlClass{mk-U}{\dfrac{\sigma_{\max}^{2}}{18E}}\,\htmlClass{mk-V}{\fv{bhL}}</span></div></div>
+      <div class="row key" data-step="6"><div class="tag">So</div><div class="eq"><span class="tex">U = \dfrac{\sigma_{\max}^{2}\,\htmlClass{mk-V}{\fv{V}}}{18E}</span><span class="why">The stored energy depends on the volume alone. The 18 comes from this load and this section.</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">A landing is about energy, not force. Each runner has to soak up half the sleigh's kinetic energy, and it does that by bending and springing back, like a spring. I already have the stress from the load case; the deflection of a centrally loaded beam is FL cubed over 48 E I, so FL cubed over four E b h cubed. The stored energy is half the force times the deflection. When I write the force in terms of the stress, the width, depth and span collapse into one thing, the volume: the energy is stress squared times volume, over eighteen E.</aside>
+</section>
+
+<!-- 5 ================================================================= -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-title="Santa: the numbers">
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Design numbers</h2>
+  </header>
+  <div class="body" style="grid-template-columns:1fr 400px;gap:40px;align-items:start">
+    <div>
+      <div class="nums">
+        <div class="num"><div class="big">3.05<u>m/s</u></div><div class="what">Descent speed at every landing</div><div class="from">14 CFR 25.473(a)(2): limit descent, 10 ft/s</div><div class="use">→ <span class="tex">v</span> in <span class="tex">U=\tfrac12\tfrac{M}{2}v^{2}\approx 1.9\ \mathrm{kJ}</span> per runner, <span class="tex">M=800</span> kg assumed</div></div>
+        <div class="num"><div class="big">3.66<u>m/s</u></div><div class="what">One hard landing the gear must survive</div><div class="from">14 CFR 25.723(b): 12 ft/s, “may not fail”</div><div class="use">→ one static strength check: 44 % more energy</div></div>
+        <div class="num"><div class="big">×&thinsp;1.5</div><div class="what">Factor of safety on limit loads</div><div class="from">14 CFR 25.303</div><div class="use">→ on the landing loads</div></div>
+        <div class="num"><div class="big">10<sup style="font-size:.5em;align-self:flex-start">7</sup></div><div class="what">Landings in one night: design safe-life, for fatigue</div><div class="from"><span class="tex">8{\cdot}10^{9}\times0.3\times0.25\div2\div20\approx1.5{\cdot}10^{7}</span><br>people, Christian, children, per home, homes per roof</div><div class="use">→ use <span class="tex">\sigma_e</span> at <span class="tex">10^{7}</span> cycles</div></div>
+        <div class="num"><div class="big">−56.5<u>°C</u></div><div class="what">Air above 11 km</div><div class="from">Standard Atmosphere, ISO 2533. Cruise height assumed.</div><div class="use">→ screen: min. service temperature</div></div>
+      </div>
+      
+    </div>
+    <div class="stack" style="gap:34px;padding-top:6px">
+      <figure class="exhibit" data-photo="aero-skiplane" style="--tilt:2.5deg;--h:210px"></figure>
+      <figure class="exhibit" data-photo="aero-droptest" style="--tilt:-2deg;--h:210px;margin-left:-40px"></figure>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">That energy depends on how fast Santa comes down. Since he flies, I took the numbers from the landing rules for airliners. Every landing is at 3.05 metres per second: that's the v in the energy, about 1.9 kilojoules per runner. Santa lands about ten million times a night, so I use the fatigue strength at ten to the seven cycles. At cruise altitude it's minus 56.5 degrees, which becomes a temperature screen.<br><br><i>If asked: ten million is eight billion people, 30 % Christian, a quarter children, two per home, twenty homes per roof. 3.66 against 3.05 is 44 % more energy, 20 % more stress; I check that one against static strength.</i></aside>
+</section>
+
+<!-- 9 ================================================================= -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-elim="4" data-title="Santa: index M1">
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Performance index</h2>
+  </header>
+  <div class="body" style="grid-template-columns:1fr 330px;gap:40px">
+    <div class="derive compact">
+      <div class="row key" data-step="1"><div class="tag">Objective</div><div class="eq"><span class="tex">m = \htmlClass{mk-rho}{\rho}\,\fw{V}</span><span class="why">Least mass. The volume <span class="tex">V = bhL</span> is free.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max} \le \se</span><span class="why">The fatigue strength at 10<sup>7</sup> cycles. A limit, not a goal.</span></div></div>
+      <div class="row key" data-step="3"><div class="tag">Energy</div><div class="eq"><span class="tex">U = \dfrac{\sigma_{\max}^{2}V}{18E} \;\Rightarrow\; V = \dfrac{18\,E\,U}{\sigma_{\max}^{2}}</span><span class="why">From the previous slide, solved for <span class="tex">V</span>.</span></div></div>
+      <div class="row key" data-step="4"><div class="tag">Free variable</div><div class="eq"><span class="tex">\sigma_{\max} \le \se \;\Rightarrow\; \fw{V} \ge \htmlClass{mk-sub}{\dfrac{18\,E\,U}{\se^{2}}}</span><span class="why">The smallest runner works at the full fatigue strength.</span></div></div>
+      <div class="row key" data-step="5"><div class="tag">Eliminate</div><div class="eq"><span class="tex">m = \rho V \;\ge\; \rho\,\dfrac{18\,E\,U}{\se^{2}} = \htmlClass{mk-sub}{\underbrace{18\,U}_{\text{design}} \cdot \underbrace{\htmlClass{mk-idx}{\mat{\dfrac{E\htmlClass{mk-rho}{\rho}}{\se^{2}}}}}_{\text{material}}}</span><span class="why gone">18 from the beam and load, <span class="tex">U</span> from the landing. No <span class="tex">b</span> or <span class="tex">h</span> left.</span></div></div>
+      <div class="row key" data-step="6"><div class="tag">Units</div><div class="eq" style="min-height:70px;font-size:30px"><span class="tex">\dfrac{\mathrm{Pa}^{2}}{\mathrm{Pa}\cdot \mathrm{kg/m^{3}}} = \dfrac{\mathrm{N\,m}}{\mathrm{kg}} = \mathrm{J/kg}</span><span class="why">Energy stored per kilogram.</span></div></div>
+    </div>
+    <div data-step="6" class="plain" style="justify-self:center">
+      <div class="bauble"><span class="lab">Maximise</span><span class="tex">M_{1} = \htmlClass{mk-idx}{\dfrac{\se^{2}}{E\rho}}</span></div>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">Back to the method. The objective is mass, density times volume. The constraint is that the stress stays below the fatigue strength. From the energy equation, the volume is eighteen E U over stress squared. The stress can go up to the fatigue strength, so the smallest volume that survives is eighteen E U over sigma e squared. I put that into the mass: m is at least eighteen U times E rho over sigma e squared. Eighteen U is fixed by the design, the beam and the landing. What's left is the material. So the lightest runner maximises fatigue strength squared over modulus times density, in joules per kilogram.</aside>
+</section>
+
+<!-- 11 ================================================================ -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-title="Santa: mass against money">
+  <header>
+    <p class="rh">Santa's sleigh </p>
+    <h2>Mass against cost</h2>
+  </header>
+  <div class="body" style="grid-template-rows:auto auto auto;gap:30px;align-content:center">
+    <div class="derive">
+      <div class="row" data-step="1"><div class="tag">Two objectives</div><div class="eq" style="min-height:84px"><span class="tex">\htmlClass{mk-m}{m} = 18U\,\dfrac{E\rho}{\se^{2}}</span><span class="tex">\htmlClass{mk-C}{C} = \htmlClass{mk-Cm}{\Cm}\, m</span><span class="why"><span class="tex">\Cm</span>: price per kilogram.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">One currency</div><div class="eq" style="min-height:84px"><span class="tex">Z = \htmlClass{mk-C}{C} + \alpha\, \htmlClass{mk-m}{m} = (\htmlClass{mk-Cm}{\Cm} + \alpha)\, m</span><span class="why"><span class="tex">\alpha</span>: what a kilogram saved is worth, in €/kg. The units agree: € = € + (€/kg)·kg.</span></div></div>
+    </div>
+    <div data-step="3" class="plain">
+      <svg viewBox="0 0 1712 290">
+        <!-- log axis: 0.1 to 100 000 US$/kg, six decades of 250 px, origin x = 120 -->
+        <g font-size="24" font-weight="500" text-anchor="middle">
+          <path d="M120 200 H1620" stroke="#f6f0e3" stroke-width="3"/>
+          <path d="M120 190 V210 M370 190 V210 M620 190 V210 M870 190 V210 M1120 190 V210 M1370 190 V210 M1620 190 V210" stroke="#f6f0e3" stroke-width="3"/>
+          <text x="120" y="244">0.1</text><text x="370" y="244">1</text><text x="620" y="244">10</text><text x="870" y="244">100</text><text x="1120" y="244">1 000</text><text x="1370" y="244">10 000</text><text x="1620" y="244">100 000</text>
+          <text x="870" y="284" font-size="21" style="fill:#c9d2e0">α in US$ per kg saved, log scale. Sector values: Ashby, Materials Selection in Mechanical Design, 4th ed., Table 7.1</text>
+          <rect x="370" y="156" width="75" height="26" fill="#c9d2e0"/><text x="408" y="140">Family car</text>
+          <rect x="545" y="156" width="150" height="26" fill="#c9d2e0"/><text x="620" y="140">Truck</text>
+          <rect x="870" y="156" width="175" height="26" fill="#c9d2e0"/><text x="940" y="140">Airliner</text>
+          <rect x="1045" y="156" width="75" height="26" fill="#f6f0e3"/><text x="1086" y="104">Military</text><path d="M1086 112 V152" stroke="#f6f0e3" stroke-width="2.5"/>
+          <rect x="1239" y="156" width="131" height="26" fill="#c9d2e0"/><text x="1304" y="140">Spacecraft</text>
+          <path d="M1470 169 H1660" stroke="#ff6a57" stroke-width="10"/><path d="M1650 147 L1690 169 L1650 191 Z" fill="#ff6a57"/>
+          <text x="1570" y="96" font-size="36" font-weight="700" style="fill:#ff6a57;font-family:Besley">Santa</text><text x="1570" y="130" style="fill:#ff6a57">off the chart (assumed)</text>
+          <path d="M290 169 H130" stroke="#72e0a8" stroke-width="10"/><path d="M140 147 L100 169 L140 191 Z" fill="#72e0a8"/>
+          <text x="200" y="96" font-size="36" font-weight="700" style="fill:#72e0a8;font-family:Besley">Kids' sled</text><text x="200" y="130" style="fill:#72e0a8">near zero (assumed)</text>
+        </g>
+      </svg>
+    </div>
+    <p data-step="4" class="lead" style="margin:0">With <span class="tex">\alpha \gg \Cm</span> the price drops out: <span class="tex">Z \approx \alpha\, m</span>. Santa ranks by <span class="tex">M_{1}</span> alone.</p>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">Santa also cares about cost, so I combine mass and cost with an exchange constant, alpha: what one kilo saved is worth. The penalty is price plus alpha, times mass. For a car alpha is a few euros a kilo; for aircraft it's hundreds or more. Santa sits at the aircraft end, so the price barely matters and the mass index decides. The kids' sled sits at the other end.</aside>
+</section>
+
+<!-- 12 ================================================================ -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-title="Santa: selection steps">
+  <header>
+    <p class="rh">Santa's sleigh</p>
+    <h2>Selection steps</h2>
+  </header>
+  <div class="body" style="grid-template-rows:auto auto;gap:50px;align-content:center">
+    <div class="route">
+      <div class="stop"><h4>Screen</h4>
+        <p>Tough at −56.5 °C</p>
+        <p>Not brittle: <span class="tex">\KIc \ge 15\ \mathrm{MPa\,m^{1/2}}</span></p></div>
+      <div class="stop"><h4>Rank</h4>
+        <p>Highest first:</p>
+        <p><span class="tex" style="font-size:46px">M_{1} = \dfrac{\se^{2}}{E\rho}</span></p></div>
+      <div class="stop"><h4>Trade off</h4>
+        <p>Least penalty:</p>
+        <p><span class="tex">Z = (\Cm + \alpha)\,m</span></p><p class="small">with α huge</p></div>
+      <div class="stop last"><h4>One material</h4>
+        <p><span data-slot="santa.material">waiting for data</span></p>
+        <p class="small">EduPack Level 3</p></div>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">So the selection runs in four steps. Screen out what can't work at minus 56.5 or is too brittle. Rank what's left by M1. Check the trade-off with cost, which hardly matters because alpha is huge. And end up with one material.</aside>
+</section>
+
+<!-- 13 ================================================================ -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-placeholder data-title="Santa: chart and shortlist">
+  <header>
+    <p class="rh">Santa's sleigh</p>
+    <h2>Screening and ranking</h2>
+  </header>
+  <div class="body c-65" style="align-items:stretch">
+    <div class="ph chart" data-chart="santa-bubble">
+      <span class="ph-tag">Placeholder chart</span>
+      <svg class="chart-sk" viewBox="0 0 900 600">
+        <path d="M110 40 V510 H860" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+        <path d="M110 390 H860 M110 270 H860 M110 150 H860 M230 40 V510 M350 40 V510 M470 40 V510 M590 40 V510 M710 40 V510 M830 40 V510" stroke="#f6f0e3" stroke-opacity=".16" stroke-width="2"/>
+        <path d="M150 460 L810 130" stroke="#ff6a57" stroke-width="5" stroke-dasharray="16 10"/>
+        <path d="M530 270 H650 V210" fill="none" stroke="#ff6a57" stroke-width="3"/>
+        <text x="590" y="298" font-size="22" font-weight="700" text-anchor="middle" style="fill:#ff6a57">2</text><text x="664" y="250" font-size="22" font-weight="700" style="fill:#ff6a57">1</text>
+        <text x="560" y="180" font-size="24" font-weight="700" text-anchor="end" style="fill:#ff6a57">selection line, slope 1/2</text>
+        <path d="M330 300 L250 180" stroke="#f6f0e3" stroke-width="5"/><path d="M238 162 L272 180 L246 200 Z" fill="#f6f0e3"/>
+        <text x="250" y="140" font-size="24" font-weight="700" text-anchor="middle">better</text>
+        <text x="485" y="566" font-size="28" font-weight="500" text-anchor="middle">Modulus × density, Eρ  (log)</text>
+        <text transform="translate(52 275) rotate(-90)" font-size="28" font-weight="500" text-anchor="middle">Fatigue strength at 10⁷ cycles, σ<tspan dy="7" font-size="70%">e</tspan><tspan dy="-7">  (log)</tspan></text>
+        <text x="600" y="440" font-size="26" font-weight="700" text-anchor="middle" style="fill:#ffc531">Material bubbles go here</text>
+        <text x="600" y="474" font-size="21" text-anchor="middle" style="fill:#c9d2e0">assets/charts/santa-index.svg or .png</text>
+      </svg>
+    </div>
+    <div class="stack" style="justify-content:center">
+      <div class="ph" data-fill="slots">
+        <span class="ph-tag">Placeholder ranking</span>
+        <ol class="rank">
+          <li><span data-slot="santa.ranking.0">candidate 1</span></li>
+          <li><span data-slot="santa.ranking.1">candidate 2</span></li>
+          <li><span data-slot="santa.ranking.2">candidate 3</span></li>
+          <li><span data-slot="santa.ranking.3">candidate 4</span></li>
+          <li><span data-slot="santa.ranking.4">candidate 5</span></li>
+        </ol>
+      </div>
+      <p class="small" style="margin:0">Screened, then ranked by <span class="tex">M_{1}</span>. Data: EduPack 2026 R1, Level 3.</p>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">First I screen: the material must work at minus 56.5 and needs a minimum fracture toughness, which drops the brittle classes. Then I rank by M1. Here it is on an EduPack chart, Level 3: fatigue strength against modulus times density. Lines of equal M1 have slope one half, and better materials sit above the line. I put the line through titanium. The unidirectional carbon-fibre composites sit highest above it. Aluminium 7075 is far below.</aside>
+</section>
+
+<!-- 14 ================================================================ -->
+<section class="slide" data-section="santa" data-shot="ridgeBoard" data-placeholder data-title="Santa: material and process">
+  <header>
+    <p class="rh">Santa's sleigh</p>
+    <h2>Material and process</h2>
+  </header>
+  <div class="body c-11" style="align-items:stretch">
+    <div class="ph" data-fill="slots">
+      <span class="ph-tag">Placeholder · material</span>
+      <dl class="res">
+        <dt>Classes left</dt><dd><span data-slot="santa.classes">classes that pass the screens</span></dd>
+        <dt>Material</dt><dd><span data-slot="santa.material" style="font-size:42px">the one material</span></dd>
+        <dt>Why</dt><dd><span data-slot="santa.why">how the index and α narrow it down</span></dd>
+        <dt>Industry uses</dt><dd><span data-slot="santa.industry">the usual material, for comparison</span></dd>
+      </dl>
+    </div>
+    <div class="ph" data-fill="slots">
+      <span class="ph-tag">Placeholder · process</span>
+      <dl class="res">
+        <dt>Process</dt><dd><span data-slot="santa.process" style="font-size:42px">the process</span></dd>
+        <dt>Why</dt><dd><span data-slot="santa.processWhy">shape, size, tolerance, batch of one sleigh</span></dd>
+        <dt>Steps</dt><dd><span data-slot="santa.processSteps">primary shaping, joining, finishing</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <aside class="notes">The top two are both carbon-fibre prepregs. PEEK ranks first, but its estimated minimum service temperature only just reaches minus 56.5. If I apply the cold screen to the whole range, it drops out, and epoxy with high-strength carbon fibre ranks first. For the same landing a solid runner weighs about five and a half kilos, against 44 in titanium and over 250 in aluminium. Santa needs one sleigh, so I'd lay up the prepreg on a curved mould and cure it in an autoclave.</aside>
+</section>
+
+<!-- 18 ================================================================ -->
+<section class="slide" data-section="explorer" data-shot="plateau" data-title="Explorer: the load case">
+  <figure class="plate" data-photo="polar-manhaul" data-until="1"></figure>
+  <header>
+    <p class="rh">Polar explorer's sled </p>
+    <h2>Load case: sastrugi</h2>
+  </header>
+  <div class="body col-l" style="align-items:start">
+    <div class="stack" style="gap:18px">
+      <p data-step="1">Sastrugi are ridges of hard snow, carved by the wind.</p>
+      <p data-step="2">The loaded sled bridges from crest to crest, all day.</p>
+      <p data-step="3">Ice gouges the runner, so I assume a crack is already there.</p>
+      <div data-step="4" class="plain" style="margin-top:2px">
+        <div class="fbd" data-kind="bridge" data-free="h" data-support="crest"></div>
+        <p class="small" style="margin-top:8px">The same beam, right way up. Santa landed on a hard roof, so <span class="tex">b</span> and <span class="tex">h</span> were both free. On snow the runner must not sink: <span class="tex">F/(bL_{c}) \le p_{\text{snow}}</span> fixes <span class="tex">b</span>. Only <span class="tex">h</span> is free.</p>
+      </div>
+    </div>
+    <figure class="exhibit" data-photo="polar-sastrugi" data-step="1" style="--tilt:2deg;--h:215px;width:340px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
+  </div>
+  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <aside class="notes">Now the explorer, quickly. He hauls the sled himself, so he also wants least mass. His worst case is sastrugi: hard ridges of wind-packed snow that the runner has to bridge. Two things change. Santa landed on a hard roof, so the width and depth were both free. On snow the runner must not sink, which fixes the width, so only the depth is free. And ice gouges the runner, so I assume a crack is already there and design so it doesn't grow.</aside>
+</section>
+
+<!-- 19 ================================================================ -->
+<section class="slide" data-section="explorer" data-shot="plateauBoard" data-elim="4" data-title="Explorer: the index">
+  <header>
+    <p class="rh">Polar explorer's sled </p>
+    <h2>Performance index</h2>
+  </header>
+  <div class="body" style="grid-template-columns:1fr 330px;gap:40px">
+    <div class="derive">
+      <div class="row key" data-step="1"><div class="tag">Objective</div><div class="eq"><span class="tex">m = \htmlClass{mk-pre}{\rho\, b}\, \fw{h}\, \htmlClass{mk-L}{L}</span><span class="why">Least mass. Only the depth <span class="tex">h</span> is free.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max}\sqrt{\pi a} \le \KIc</span><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}}</span><span class="why"><span class="tex">a</span>: depth of a gouge from the ice, assumed 2 mm.</span></div></div>
+      <div class="row key" data-step="3"><div class="tag">Free variable</div><div class="eq"><span class="tex">\fw{h} \;\ge\; \htmlClass{mk-sub}{\left[\dfrac{3FL\sqrt{\pi a}}{2b\,\KIc}\right]^{1/2}}</span></div></div>
+      <div class="row key" data-step="4"><div class="tag">Eliminate</div><div class="eq"><span class="tex">m \;\ge\; \htmlClass{mk-sub}{\underbrace{\left[\tfrac32\,F L^{3} b \sqrt{\pi a}\right]^{1/2}}_{\text{load, size, flaw}}} \cdot \underbrace{\htmlClass{mk-idx}{\mat{\dfrac{\rho}{\KIc^{1/2}}}}}_{\text{material}}</span><span class="why gone">No <span class="tex">h</span> left.</span></div></div>
+      <div class="row" data-step="5"><div class="tag">Screen</div><div class="eq" style="min-height:80px"><span class="why" style="max-width:none">Tough at −50 °C, a cold South Pole November.<br>Carbon steel turns brittle in the cold. Aluminium, austenitic stainless steel and wood do not.</span></div></div>
+    </div>
+    <div data-step="5" class="plain" style="justify-self:center">
+      <div class="bauble"><span class="lab">Maximise</span><span class="tex">M = \htmlClass{mk-idx}{\dfrac{\KIc^{1/2}}{\rho}}</span></div>
+    </div>
+  </div>
+  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <aside class="notes">Same steps. The constraint is now fracture: a gouge of depth a, about two millimetres, must not grow, so stress times root pi a stays below the fracture toughness. I solve for the depth, put it into the mass, and the index is root fracture toughness over density. Plus the cold screen: ordinary carbon steel turns brittle in the cold; aluminium, stainless steel and wood don't.</aside>
+</section>
+
+<!-- 20 ================================================================ -->
+<section class="slide" data-section="explorer" data-shot="plateauBoard" data-placeholder data-title="Explorer: material and process">
+  <header>
+    <p class="rh">Polar explorer's sled</p>
+    <h2>Material and process</h2>
+  </header>
+  <div class="body c-65" style="align-items:stretch">
+    <div class="ph chart" data-chart="explorer-index">
+      <span class="ph-tag">Placeholder chart</span>
+      <svg class="chart-sk" viewBox="0 0 900 600">
+        <path d="M110 40 V510 H860" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+        <path d="M110 390 H860 M110 270 H860 M110 150 H860 M230 40 V510 M350 40 V510 M470 40 V510 M590 40 V510 M710 40 V510 M830 40 V510" stroke="#f6f0e3" stroke-opacity=".16" stroke-width="2"/>
+        <path d="M330 490 L545 60" stroke="#7fd0ff" stroke-width="5" stroke-dasharray="16 10"/>
+        <path d="M410 330 H470 V210" fill="none" stroke="#7fd0ff" stroke-width="3"/>
+        <text x="440" y="358" font-size="22" font-weight="700" text-anchor="middle" style="fill:#7fd0ff">1</text><text x="484" y="280" font-size="22" font-weight="700" style="fill:#7fd0ff">2</text>
+        <text x="590" y="110" font-size="24" font-weight="700" style="fill:#7fd0ff">selection line, slope 2</text>
+        <path d="M330 300 L250 180" stroke="#f6f0e3" stroke-width="5"/><path d="M238 162 L272 180 L246 200 Z" fill="#f6f0e3"/>
+        <text x="250" y="140" font-size="24" font-weight="700" text-anchor="middle">better</text>
+        <text x="485" y="566" font-size="28" font-weight="500" text-anchor="middle">Density, ρ  (log)</text>
+        <text transform="translate(52 275) rotate(-90)" font-size="28" font-weight="500" text-anchor="middle">Fracture toughness, K<tspan dy="7" font-size="70%">Ic</tspan><tspan dy="-7">  (log)</tspan></text>
+        <text x="660" y="440" font-size="26" font-weight="700" text-anchor="middle" style="fill:#ffc531">Material bubbles go here</text>
+        <text x="660" y="474" font-size="21" text-anchor="middle" style="fill:#c9d2e0">assets/charts/explorer-index.svg or .png</text>
+      </svg>
+    </div>
+    <div class="ph" data-fill="slots">
+      <span class="ph-tag">Placeholder · result</span>
+      <dl class="res">
+        <dt>Classes left</dt><dd><span data-slot="explorer.classes">classes that pass the cold screen</span></dd>
+        <dt>Material</dt><dd><span data-slot="explorer.material" style="font-size:42px">the one material</span></dd>
+        <dt>Why</dt><dd><span data-slot="explorer.why">how the index narrows it down</span></dd>
+        <dt>Process</dt><dd><span data-slot="explorer.process" style="font-size:42px">the process</span></dd>
+        <dt>Why</dt><dd><span data-slot="explorer.processWhy">shape, small batch, repair in the field</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <aside class="notes">That index alone picks foams, because they're so light. But the runner can't be infinitely deep, which puts a floor on toughness, and that removes them. With a modest alpha for the expedition budget, the winners are light softwoods along the grain, like fir and spruce. Real expedition sledges, Amundsen's for example, were wood too, usually ash or hickory. They're made by sawing and steam bending, in small numbers.</aside>
+</section>
+
+<!-- 21 ================================================================ -->
+<section class="slide" data-section="kids" data-shot="dip" data-title="Kids: the load case">
+  <figure class="plate" data-photo="kids-sledging" data-until="1"></figure>
+  <header>
+    <p class="rh">Kids' sled </p>
+    <h2>Load case: dip in the hill</h2>
+  </header>
+  <div class="body col-l" style="align-items:start">
+    <div class="stack" style="gap:18px">
+      <p data-step="1">At the bottom of the hill the track curves up.</p>
+      <p data-step="2">Snow holds the runner front and back. The kid sits over the gap.</p>
+      <p data-step="3">The curve adds weight: <span class="tex">F = m_{\text{kid}}\,(g + v^{2}/R)</span><br><span class="small" style="color:var(--paper)">For example <span class="tex">v \approx 8</span> m/s and <span class="tex">R \approx 5</span> m give 2.3 <i>g</i>.</span></p>
+      <div data-step="4" class="plain" style="margin-top:2px">
+        <div class="fbd" data-kind="bridge" data-free="h" data-support="snow"></div>
+        <p class="small" style="margin-top:8px">The same beam again. Snow fixes <span class="tex">b</span>; only <span class="tex">h</span> is free.</p>
+      </div>
+    </div>
+    <figure class="exhibit" data-photo="kids-kicksled" data-step="1" style="--tilt:-2.5deg;--h:230px;width:340px;justify-self:end;align-self:start;margin:0 -30px 0 0"></figure>
+  </div>
+  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <aside class="notes">The kids' sled gets its worst load at the bottom of the hill, where the track curves up. The snow holds the front and back of the runner and the kid sits in the middle. The curve adds load: at eight metres per second on a five-metre radius, the kid weighs 2.3 times as much. Again the width is fixed and the depth is free.</aside>
+</section>
+
+<!-- 22 ================================================================ -->
+<section class="slide" data-section="kids" data-shot="dipBoard" data-elim="4" data-title="Kids: the index">
+  <header>
+    <p class="rh">Kids' sled </p>
+    <h2>Performance index</h2>
+  </header>
+  <div class="body" style="grid-template-columns:1fr 330px;gap:40px">
+    <div class="derive">
+      <div class="row key" data-step="1"><div class="tag">Objective</div><div class="eq"><span class="tex">C = \htmlClass{mk-pre}{\Cm\,\rho\, b}\, \fw{h}\, L</span><span class="why">Least cost, not least mass. <span class="tex">\Cm</span>: price per kilogram.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Constraint</div><div class="eq"><span class="tex">\sigma_{\max} = \dfrac{3FL}{2bh^{2}} \le \sf</span><span class="why">No plastic yield: stress under the yield strength.</span></div></div>
+      <div class="row key" data-step="3"><div class="tag">Free variable</div><div class="eq"><span class="tex">\fw{h} \;\ge\; \htmlClass{mk-sub}{\left[\dfrac{3FL}{2b\,\sf}\right]^{1/2}}</span></div></div>
+      <div class="row key" data-step="4"><div class="tag">Eliminate</div><div class="eq"><span class="tex">C \;\ge\; \htmlClass{mk-sub}{\underbrace{\left[\tfrac32\,F L^{3} b\right]^{1/2}}_{\text{load, size}}} \cdot \underbrace{\htmlClass{mk-idx}{\mat{\dfrac{\Cm\,\rho}{\sf^{1/2}}}}}_{\text{material}}</span><span class="why gone">No <span class="tex">h</span> left.</span></div></div>
+      <div class="row" data-step="5"><div class="tag">Screen</div><div class="eq" style="min-height:80px"><span class="why" style="max-width:none">Tough at −30 °C (assumed)<br>The batch is large, so the process and its tooling decide the price as much as the material.</span></div></div>
+    </div>
+    <div data-step="5" class="plain" style="justify-self:center">
+      <div class="bauble"><span class="lab">Maximise</span><span class="tex">M = \htmlClass{mk-idx}{\dfrac{\sf^{1/2}}{\Cm\,\rho}}</span></div>
+    </div>
+  </div>
+  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <aside class="notes">Same steps, new objective: cost, which is price per kilo times mass. Constraint: the runner must spring back, so the stress stays below the yield strength. The index is root strength over price times density.</aside>
+</section>
+
+<!-- 23 ================================================================ -->
+<section class="slide" data-section="kids" data-shot="dipBoard" data-placeholder data-title="Kids: material and process">
+  <header>
+    <p class="rh">Kids' sled</p>
+    <h2>Material and process</h2>
+  </header>
+  <div class="body c-3" style="align-items:stretch">
+    <div class="ph chart" data-chart="kids-index">
+      <span class="ph-tag">Placeholder chart</span>
+      <svg class="chart-sk" viewBox="0 0 600 600">
+        <path d="M100 40 V500 H570" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+        <path d="M100 385 H570 M100 270 H570 M100 155 H570 M215 40 V500 M330 40 V500 M445 40 V500 M560 40 V500" stroke="#f6f0e3" stroke-opacity=".16" stroke-width="2"/>
+        <path d="M210 480 L420 60" stroke="#72e0a8" stroke-width="5" stroke-dasharray="16 10"/>
+        <text x="436" y="96" font-size="23" font-weight="700" style="fill:#72e0a8">slope 2</text>
+        <path d="M250 260 L190 160" stroke="#f6f0e3" stroke-width="5"/><path d="M178 142 L212 158 L188 180 Z" fill="#f6f0e3"/>
+        <text x="190" y="122" font-size="23" font-weight="700" text-anchor="middle">better</text>
+        <text x="335" y="552" font-size="25" font-weight="500" text-anchor="middle">Price per volume, C<tspan dy="7" font-size="70%">m</tspan><tspan dy="-7">ρ  (log)</tspan></text>
+        <text transform="translate(50 270) rotate(-90)" font-size="25" font-weight="500" text-anchor="middle">Yield strength, σ<tspan dy="7" font-size="70%">f</tspan><tspan dy="-7">  (log)</tspan></text>
+        <text x="335" y="590" font-size="19" text-anchor="middle" style="fill:#c9d2e0">assets/charts/kids-index.svg or .png</text>
+      </svg>
+    </div>
+    <div class="ph chart" data-chart="kids-cost">
+      <span class="ph-tag">Placeholder chart</span>
+      <svg class="chart-sk" viewBox="0 0 600 600">
+        <path d="M100 40 V500 H570" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+        <path d="M120 90 C220 300 380 400 560 420" fill="none" stroke="#ffc531" stroke-width="4" stroke-dasharray="14 9"/>
+        <path d="M120 250 C240 290 400 312 560 318" fill="none" stroke="#ffc531" stroke-width="4" stroke-dasharray="14 9"/>
+        <circle cx="286" cy="296" r="10" fill="#72e0a8"/>
+        <text x="300" y="268" font-size="22" font-weight="700" style="fill:#72e0a8">break-even batch</text>
+        <text x="150" y="80" font-size="21" font-weight="500">dear tooling, cheap parts</text>
+        <text x="130" y="222" font-size="21" font-weight="500">cheap tooling, dear parts</text>
+        <text x="335" y="552" font-size="25" font-weight="500" text-anchor="middle">Batch size  (log)</text>
+        <text transform="translate(50 270) rotate(-90)" font-size="25" font-weight="500" text-anchor="middle">Cost per runner  (log)</text>
+        <text x="335" y="590" font-size="19" text-anchor="middle" style="fill:#c9d2e0">curves are not data · assets/charts/kids-cost</text>
+      </svg>
+    </div>
+    <div class="ph" data-fill="slots">
+      <span class="ph-tag">Placeholder · result</span>
+      <dl class="res" style="grid-template-columns:1fr;gap:4px 0">
+        <dt>Material</dt><dd style="margin-bottom:14px"><span data-slot="kids.material" style="font-size:40px">the one material</span></dd>
+        <dt>Why</dt><dd style="margin-bottom:14px"><span data-slot="kids.why">how the index narrows it down</span></dd>
+        <dt>Batch</dt><dd style="margin-bottom:14px"><span data-slot="kids.batch">sleds per year</span></dd>
+        <dt>Process</dt><dd style="margin-bottom:14px"><span data-slot="kids.process" style="font-size:40px">the process</span></dd>
+        <dt>Why</dt><dd><span data-slot="kids.processWhy">cost per runner at that batch</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <aside class="notes">That index also picks wood; polyethylene is only about 200th. But we're making a hundred thousand sleds, and now the process decides. EduPack's cost model gives two and a half to six and a half euros per sled for injection-moulded HDPE, with runners and seat in one piece. A wooden sled needs every part sawn, bent and assembled. So the kids get HDPE, injection moulded.</aside>
+</section>
+
+<!-- 24 ================================================================ -->
+<section class="slide" data-section="compare" data-shot="compare" data-title="Comparison">
+  <header>
+    <p class="rh">Comparison </p>
+    <h2>The three indices</h2>
+  </header>
+  <div class="body" style="align-items:start">
+    <div class="cmp">
+      <div class="h"></div><div class="h s">Santa</div><div class="h e">Explorer</div><div class="h k">Kid</div>
+      <div class="rh2">Wants</div>
+      <div><span class="diff">Least mass</span>, at almost any price</div><div><span class="diff">Least mass</span></div><div><span class="diff">Least cost</span></div>
+      <div class="rh2">Fails by</div>
+      <div><span class="diff">Fatigue</span><span class="small">10<sup>7</sup> landings, safe-life</span></div>
+      <div><span class="diff">Fast fracture</span><span class="small">from a gouge, damage-tolerant</span></div>
+      <div><span class="diff">Yield</span><span class="small">plastic yield</span></div>
+      <div class="rh2">Free</div>
+      <div><em class="g"><span class="tex">b</span></em> and <em class="g"><span class="tex">h</span></em><span class="small">a roof is hard</span></div>
+      <div><em class="g"><span class="tex">h</span></em><span class="small">snow sets <span class="tex">b</span></span></div>
+      <div><em class="g"><span class="tex">h</span></em><span class="small">snow sets <span class="tex">b</span></span></div>
+      <div class="rh2">Cold</div>
+      <div>−56.5 °C</div><div>−50 °C</div><div>−30 °C</div>
+      <div class="rh2" style="padding-top:60px">Index</div>
+      <div class="bcell s" data-step="1"><div class="bauble sm"><span class="tex">\dfrac{\se^{2}}{E\rho}</span></div></div>
+      <div class="bcell e" data-step="2"><div class="bauble sm"><span class="tex">\dfrac{\KIc^{1/2}}{\rho}</span></div></div>
+      <div class="bcell k" data-step="3"><div class="bauble sm"><span class="tex">\dfrac{\sf^{1/2}}{\Cm\rho}</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <aside class="notes">Side by side. The beam is the same every time. What changes is what I want and how the runner fails. Santa: mass and fatigue. Explorer: mass and fracture. Kids: cost and yield. Three questions, three indices.</aside>
+</section>
+
+<!-- 25 ================================================================ -->
+<section class="slide" data-section="compare" data-shot="compare" data-placeholder data-title="Results">
+  <header>
+    <p class="rh">Comparison</p>
+    <h2>Results</h2>
+  </header>
+  <div class="body" style="grid-template-rows:auto auto;gap:44px;align-content:start;padding-top:10px">
+    <div class="c-3" style="display:grid">
+      <div class="ph santa" data-fill="slots"><span class="ph-tag">Santa · least mass</span>
+        <dl class="res" style="grid-template-columns:1fr;gap:2px 0"><dt>Material</dt><dd style="margin-bottom:14px"><span data-slot="santa.material" style="font-size:38px">waiting for data</span></dd><dt>Process</dt><dd style="margin-bottom:14px"><span data-slot="santa.process" style="font-size:38px">waiting for data</span></dd><dt>Decided by</dt><dd><span data-slot="santa.decidedBy">waiting for data</span></dd></dl></div>
+      <div class="ph explorer" data-fill="slots"><span class="ph-tag">Explorer · least mass, no fracture</span>
+        <dl class="res" style="grid-template-columns:1fr;gap:2px 0"><dt>Material</dt><dd style="margin-bottom:14px"><span data-slot="explorer.material" style="font-size:38px">waiting for data</span></dd><dt>Process</dt><dd style="margin-bottom:14px"><span data-slot="explorer.process" style="font-size:38px">waiting for data</span></dd><dt>Decided by</dt><dd><span data-slot="explorer.decidedBy">waiting for data</span></dd></dl></div>
+      <div class="ph kids" data-fill="slots"><span class="ph-tag">Kids · least cost</span>
+        <dl class="res" style="grid-template-columns:1fr;gap:2px 0"><dt>Material</dt><dd style="margin-bottom:14px"><span data-slot="kids.material" style="font-size:38px">waiting for data</span></dd><dt>Process</dt><dd style="margin-bottom:14px"><span data-slot="kids.process" style="font-size:38px">waiting for data</span></dd><dt>Decided by</dt><dd><span data-slot="kids.decidedBy">waiting for data</span></dd></dl></div>
+    </div>
+    <p class="lead" style="margin:0"><span data-slot="compare.discussion">One sentence on how the three differ, and at which step the difference decided the material and the process: waiting for data</span></p>
+  </div>
+  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <aside class="notes">And three answers. Santa: carbon fibre, decided by the objective, because a kilo is worth almost anything. Explorer: softwood, decided by the constraints, the cold and the toughness floor. Kids: injection-moulded polyethylene, decided by the batch size.</aside>
+</section>
+
+<!-- 26 ================================================================ -->
+<section class="slide" data-section="compare" data-shot="close" data-title="Close">
+  <div class="closing">
+    <div class="l">Thank you for listening</div>
+    <p class="lead" style="margin-top:34px;max-width:1100px">Merry Christmas, or happy holidays if you don't celebrate.</p>
+    <p class="byline" style="margin-top:10px">Questions?</p>
+    <p class="small" style="margin-top:28px;opacity:.6;max-width:900px">Aurora shader adapted from “Auroras” by nimitz, shadertoy.com/view/XtGGRt, CC BY-NC-SA 3.0. Photographs are credited on their slides.</p>
+  </div>
+  <aside class="notes">Thank you for listening, and merry Christmas, or happy holidays. I'm happy to take questions.</aside>
+</section>
+
+<!-- 15 ================================================================ -->
+<section class="slide" data-section="santa" data-optional data-shot="ridgeBoard" data-title="Santa in detail: shape">
+  <header>
+    <p class="rh">Backup <span class="extra">Extra</span></p>
+    <h2>Effect of shape</h2>
+  </header>
+  <div class="body" style="grid-template-rows:auto auto;gap:34px;align-content:center">
+    <div class="shape3">
+      <div class="sh">
+        <svg viewBox="0 0 480 220">
+          <rect class="beam" x="40" y="40" width="150" height="130"/>
+          <path d="M330 40 H450 L330 105 L210 170 H330 Z" fill="#ff6a57"/>
+          <path d="M330 30 V180" stroke="#f6f0e3" stroke-width="4"/>
+          <text class="lbl" x="115" y="212" text-anchor="middle">section</text><text class="lbl" x="330" y="212" text-anchor="middle">stress across the depth</text>
+        </svg>
+        <div class="bar" style="--w:11.1%"><b>1×</b></div>
+        <h3>Solid rectangle</h3>
+        <p class="tex" data-display>U = \dfrac{\sigma^{2}V}{18E}</p>
+        <p>Only the skin works at full stress, and only at mid-span.</p>
+      </div>
+      <div class="sh">
+        <svg viewBox="0 0 480 220">
+          <rect class="beam" x="40" y="40" width="150" height="26"/><rect class="beam" x="40" y="144" width="150" height="26"/>
+          <rect x="60" y="68" width="110" height="74" fill="#f6f0e3" fill-opacity=".14"/>
+          <rect x="330" y="40" width="120" height="26" fill="#ff6a57"/><rect x="210" y="144" width="120" height="26" fill="#ff6a57"/>
+          <path d="M330 30 V180" stroke="#f6f0e3" stroke-width="4"/>
+          <text class="lbl" x="115" y="212" text-anchor="middle">two faces</text><text class="lbl" x="330" y="212" text-anchor="middle">every fibre at full stress</text>
+        </svg>
+        <div class="bar" style="--w:33.3%"><b>3×</b></div>
+        <h3>Material in the faces</h3>
+        <p class="tex" data-display>U = \dfrac{\sigma^{2}V}{6E}</p>
+        <p>Move the material to the top and bottom: the whole depth works.</p>
+      </div>
+      <div class="sh">
+        <svg viewBox="0 0 480 220">
+          <path class="beam" d="M30 105 L240 40 L450 105 L240 170 Z"/>
+          <path d="M240 40 V170" stroke="#f6f0e3" stroke-width="3" stroke-dasharray="6 8"/>
+          <text class="lbl" x="240" y="212" text-anchor="middle">seen from above: widest at the ridge</text>
+        </svg>
+        <div class="bar" style="--w:100%"><b class="in">9×</b></div>
+        <h3>Faces, and a taper</h3>
+        <p class="tex" data-display>U = \dfrac{\sigma^{2}V}{2E}</p>
+        <p>Narrow the runner toward its ends: the whole length works too.</p>
+      </div>
+    </div>
+    <p class="small" style="margin:0;color:var(--paper)"><strong>Same material, up to nine times less mass.</strong> Bars: energy stored per kilogram. <span data-slot="santa.shapeLimit">How thin the faces can be made: waiting for process data</span></p>
+  </div>
+  <div class="foot"><i>Santa's sleigh, in detail</i><span class="n"></span></div>
+  <aside class="notes"><i>Backup, only if asked.</i> In a solid rectangle only the outer surface at mid-span works at full stress, which gives the one eighteenth. Put the material in two faces and it becomes one sixth; taper the width as well and it's one half. Same material, up to nine times less mass. In practice about three times, with an I-section: about 1.8 kilos.</aside>
+</section>
+
+<!-- 27 backup ========================================================= -->
+<section class="slide" data-section="backup" data-optional data-shot="board" data-title="Backup: every number and its source">
+  <header>
+    <p class="rh">Backup <span class="extra">For questions</span></p>
+    <h2>Numbers and sources</h2>
+  </header>
+  <div class="body" style="align-items:start">
+    <table class="src-t">
+      <tr><th>Sled</th><th>Number</th><th>Value</th><th>Status</th><th>Source</th></tr>
+      <tr><td>Santa</td><td>Descent speed, every landing</td><td>3.05 m/s</td><td><span class="stamp cited">Cited</span></td><td>14 CFR 25.473(a)(2), 10 ft/s at design landing weight</td></tr>
+      <tr><td>Santa</td><td>Reserve-energy landing</td><td>3.66 m/s</td><td><span class="stamp cited">Cited</span></td><td>14 CFR 25.723(b), 12 ft/s, gear “may not fail”</td></tr>
+      <tr><td>Santa</td><td>Factor of safety</td><td>1.5</td><td><span class="stamp cited">Cited</span></td><td>14 CFR 25.303</td></tr>
+      <tr><td>Santa</td><td>Landings</td><td>10<sup>7</sup></td><td><span class="stamp est">Estimate</span></td><td>Fermi estimate: 8 × 10<sup>9</sup> × 0.3 × 0.25 ÷ 2 ÷ 20</td></tr>
+      <tr><td>Santa</td><td>Coldest air</td><td>−56.5 °C</td><td><span class="stamp cited">Cited</span></td><td>International Standard Atmosphere (ISO 2533), 11 to 20 km. Cruise height assumed.</td></tr>
+      <tr><td>Santa</td><td>Exchange constant α</td><td>huge</td><td><span class="stamp assumed">Assumed</span></td><td>Beyond Ashby's Table 7.1 (spacecraft: 3 000 to 10 000 US$/kg)</td></tr>
+      <tr><td>Explorer</td><td>Gouge depth <i>a</i></td><td>≈ 2 mm</td><td><span class="stamp assumed">Assumed</span></td><td>My assumption</td></tr>
+      <tr><td>Explorer</td><td>Coldest service</td><td>≈ −50 °C</td><td><span class="stamp est">Check</span></td><td>South Pole station, November: mean −37 °C, record −55 °C (climate table, Wikipedia)</td></tr>
+      <tr><td>Kids</td><td>Speed and radius in the dip</td><td>8 m/s, 5 m</td><td><span class="stamp assumed">Example</span></td><td>My example: load factor 2.3</td></tr>
+      <tr><td>Kids</td><td>Coldest service</td><td>≈ −30 °C</td><td><span class="stamp assumed">Assumed</span></td><td>Unsourced: a cold Finnish winter day</td></tr>
+      <tr><td>All</td><td>Masses, spans, snow pressure</td><td>symbols</td><td><span class="stamp assumed">Open</span></td><td>Not fixed yet. They scale the mass, not the index.</td></tr>
+    </table>
+  </div>
+  <div class="foot"><i>Backup</i><span class="n"></span></div>
+  <aside class="notes"><i>Backup.</i> Every number, with whether it's cited, estimated, assumed or invented.</aside>
+</section>
+
+</div><!-- /stage -->
+
+<div id="hud"><span class="timer">0:00</span><span class="mode">Short talk: extras skipped</span></div>
+<div id="notes"><b id="notes-h"></b><div id="notes-body" contenteditable="true" spellcheck="true"></div><small id="notes-status">Click the text to edit. Saved automatically.</small></div>
+<div id="help">
+  <div>
+    <h3>Keys</h3>
+    <table>
+      <tr><td>→ Space PgDn</td><td>next step</td></tr>
+      <tr><td>← PgUp</td><td>back</td></tr>
+      <tr><td>↓ ↑</td><td>next or previous slide, skipping the steps</td></tr>
+      <tr><td>number, Enter</td><td>jump to that slide</td></tr>
+      <tr><td>O or Esc</td><td>overview; click a slide to open it</td></tr>
+      <tr><td>S</td><td>short talk: skip the slides marked Extra, the backup and the credits</td></tr>
+      <tr><td>T</td><td>timer: amber at 4:00, red at 5:00</td></tr>
+      <tr><td>N</td><td>speaker notes</td></tr>
+      <tr><td>Q</td><td>picture quality: high, medium, low (it also drops by itself on a slow machine)</td></tr>
+      <tr><td>F</td><td>full screen</td></tr>
+      <tr><td>?</td><td>this help</td></tr>
+    </table>
+  </div>
+</div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/three/three.bundle.js"></script>
+<script src="data/results.js?v=13"></script>
+<script src="data/credits.js?v=13"></script>
+<script src="data/charts.js?v=13"></script>
+<script src="js/shaders.js?v=13"></script>
+<script src="js/models.js?v=13"></script>
+<script src="js/world.js?v=13"></script>
+<script src="js/deck.js?v=13"></script>
+</body>
+</html>
