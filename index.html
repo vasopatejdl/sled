@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three sleds, one runner · MEC-E1075 case study</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/deck.css?v=27">
+<link rel="stylesheet" href="css/deck.css?v=29">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
     </div>
     <figure class="exhibit" data-photo="polar-sledge" style="--tilt:2deg;--h:260px;width:420px;justify-self:end;align-self:start;margin-top:-150px"></figure>
   </div>
-  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">The runner is the long strip under the sled that slides on the snow. The whole sled stands on it. I model it as a beam with a rectangular section: span L, width b, depth h. That model stays the same for all three sleds, which is what makes them comparable.</aside>
 </section>
 
@@ -85,7 +85,7 @@
       <div class="chg">Decided by<b>cost per sled, 100 000 a year</b></div>
     </div>
   </div>
-  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">The three versions are Santa's sleigh, a polar explorer's sled and a cheap kids' sled. Each one changes a different step of the selection. For Santa it's the objective: what a kilogram is worth. For the explorer it's the constraints: cold and cracks. For the kids it's the batch size, and so the process. I'll go through Santa in detail and the other two quickly.</aside>
 </section>
 
@@ -113,7 +113,7 @@
     <figure class="exhibit" data-photo="santa-poem" data-step="1" data-until="3" style="--tilt:3deg;--h:215px;width:290px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
   </div>
   <p class="terms-line" style="left:104px;right:auto;width:880px;bottom:66px"><b><span class="tex">\sigma_{\max}</span></b>: largest bending stress · <b><span class="tex">M_{b}</span></b>: bending moment · <b><span class="tex">I</span></b>: second moment of area.</p>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Santa's sleigh is the hard one, because it flies and lands on roofs. So where does the load come from? The presents go down the chimney, chimneys sit near the ridge, and on the slope a sleigh would slide off. So Santa parks across the ridge. At every touchdown the ridge pushes up in the middle of the runner and the weight comes down at the ends. That's a beam in three-point bending, upside down. For a load in the middle, the bending moment is FL over four, and with the second moment of area b h cubed over twelve the surface stress is three halves F L over b h squared. In general it's k times F L over b h squared; another load picture only changes k, and that changes the size of the runner, not the index.</aside>
 </section>
 
@@ -133,7 +133,7 @@
       <tr><th>Free</th><td>Width <em class="g"><span class="tex">b</span></em> and depth <em class="g"><span class="tex">h</span></em>, so the volume <em class="g"><span class="tex">V = bhL</span></em>. And the material.</td></tr>
     </table>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Now I put this into the method. Function: the runner absorbs the landing. Objective: least mass, because reindeer can only pull so much. Constraint: the stress stays below the fatigue strength. That's a limit, not a goal. Free variables: the width and the depth, so really the volume.</aside>
 </section>
 
@@ -154,7 +154,7 @@
       <div class="row key" data-step="6"><div class="tag">So</div><div class="eq"><span class="tex">U = \dfrac{\sigma_{\max}^{2}\,\htmlClass{mk-V}{\fv{V}}}{18E}</span><span class="why">The stored energy depends on the volume alone. The 18 comes from this load and this section.</span></div></div>
     </div>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">A landing is about energy, not force. Each runner has to soak up half the sleigh's kinetic energy, and it does that by bending and springing back, like a spring. I already have the stress from the load case; the deflection of a centrally loaded beam is FL cubed over 48 E I, so FL cubed over four E b h cubed. The stored energy is half the force times the deflection. When I write the force in terms of the stress, the width, depth and span collapse into one thing, the volume: the energy is stress squared times volume, over eighteen E.</aside>
 </section>
 
@@ -180,7 +180,7 @@
       <figure class="exhibit" data-photo="aero-droptest" style="--tilt:-2deg;--h:210px;margin-left:-40px"></figure>
     </div>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">That energy depends on how fast Santa comes down. Since he flies, I took the numbers from the landing rules for airliners. Every landing is at 3.05 metres per second: that's the v in the energy, about 1.9 kilojoules per runner. Santa lands about ten million times a night, so I use the fatigue strength at ten to the seven cycles. At cruise altitude it's minus 56.5 degrees, which becomes a temperature screen.<br><br><i>If asked: ten million is eight billion people, 30 % Christian, a quarter children, two per home, twenty homes per roof. 3.66 against 3.05 is 44 % more energy, 20 % more stress; I check that one against static strength.</i></aside>
 </section>
 
@@ -203,7 +203,8 @@
       <div class="bauble"><span class="lab">Maximise</span><span class="tex">M_{1} = \htmlClass{mk-idx}{\dfrac{\se^{2}}{E\rho}}</span></div>
     </div>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <p class="terms-line" style="left:104px;right:auto;width:1300px;bottom:66px"><b><span class="tex">m</span></b>: mass · <b><span class="tex">\rho</span></b>: density · <b><span class="tex">V</span></b>: volume · <b><span class="tex">U</span></b>: landing energy per runner · <b><span class="tex">E</span></b>: Young's modulus · <b><span class="tex">\sigma_e</span></b>: fatigue strength at 10<sup>7</sup> cycles.</p>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Back to the method. The objective is mass, density times volume. The constraint is that the stress stays below the fatigue strength. From the energy equation, the volume is eighteen E U over stress squared. The stress can go up to the fatigue strength, so the smallest volume that survives is eighteen E U over sigma e squared. I put that into the mass: m is at least eighteen U times E rho over sigma e squared. Eighteen U is fixed by the design, the beam and the landing. What's left is the material. So the lightest runner maximises fatigue strength squared over modulus times density, in joules per kilogram.</aside>
 </section>
 
@@ -240,7 +241,7 @@
     </div>
     <p data-step="4" class="lead" style="margin:0">With <span class="tex">\alpha \gg \Cm</span> the price drops out: <span class="tex">Z \approx \alpha\, m</span>. Santa ranks by <span class="tex">M_{1}</span> alone.</p>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Santa also cares about cost, so I combine mass and cost with an exchange constant, alpha: what one kilo saved is worth. The penalty is price plus alpha, times mass. For a car alpha is a few euros a kilo; for aircraft it's hundreds or more. Santa sits at the aircraft end, so the price barely matters and the mass index decides. The kids' sled sits at the other end.</aside>
 </section>
 
@@ -266,7 +267,7 @@
         <p class="small">EduPack Level 3</p></div>
     </div>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">So the selection runs in four steps. Screen out what can't work at minus 56.5 or is too brittle. Rank what's left by M1. Check the trade-off with cost, which hardly matters because alpha is huge. And end up with one material.</aside>
 </section>
 
@@ -308,7 +309,7 @@
       <p class="small" style="margin:0">Screened, then ranked by <span class="tex">M_{1}</span>. Data: EduPack 2026 R1, Level 3.</p>
     </div>
   </div>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">First I screen: the material must work at minus 56.5 and needs a minimum fracture toughness, which drops the brittle classes. Then I rank by M1. Here it is on an EduPack chart, Level 3: fatigue strength against modulus times density. Lines of equal M1 have slope one half, and better materials sit above the line. I put the line through titanium. The unidirectional carbon-fibre composites sit highest above it. Aluminium 7075 is far below.</aside>
 </section>
 
@@ -338,7 +339,7 @@
     </div>
   </div>
   <p class="terms-line"><b>HS</b>: high-strength carbon fibre · <b>UD</b>: unidirectional, all fibres along the runner · <b>Prepreg</b>: pre-impregnated, fibres already soaked in a measured amount of epoxy, supplied on a roll and stored cold · <b>Lay-up</b>: stacking the sheets in a mould by hand · <b>Cure</b>: heating until the resin sets hard · <b>Autoclave</b>: a heated pressure oven.</p>
-  <div class="foot"><i>Santa's sleigh</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">The top two are both carbon-fibre prepregs. PEEK ranks first, but its estimated minimum service temperature only just reaches minus 56.5. If I apply the cold screen to the whole range, it drops out, and epoxy with high-strength carbon fibre ranks first. For the same landing a solid runner weighs about five and a half kilos, against 44 in titanium and over 250 in aluminium. Santa needs one sleigh, so I'd lay up the prepreg on a curved mould and cure it in an autoclave.</aside>
 </section>
 
@@ -361,7 +362,7 @@
     </div>
     <figure class="exhibit" data-photo="polar-sastrugi" data-step="1" style="--tilt:2deg;--h:215px;width:340px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
   </div>
-  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Now the explorer, quickly. He hauls the sled himself, so he also wants least mass. His worst case is sastrugi: hard ridges of wind-packed snow that the runner has to bridge. Two things change. Santa landed on a hard roof, so the width and depth were both free. On snow the runner must not sink, which fixes the width, so only the depth is free. And ice scratches the runner, so I assume a small crack is already there and design so it doesn't grow.</aside>
 </section>
 
@@ -384,7 +385,7 @@
     </div>
   </div>
   <p class="terms-line" style="left:104px;right:104px"><b><span class="tex">K_{\mathrm{Ic}}</span></b>: fracture toughness, how well the material stops a crack from growing · <b><span class="tex">\sigma_{\max}</span></b>: the largest bending stress in the runner, at its surface under the load · <b><span class="tex">\rho</span></b>: density.</p>
-  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Same steps. The constraint is now fracture: a crack of depth a, about two millimetres, started by an ice scratch, must not grow, so stress times root pi a stays below the fracture toughness. I solve for the depth, put it into the mass, and the index is root fracture toughness over density. Plus the cold screen: ordinary carbon steel turns brittle in the cold; aluminium, stainless steel and wood don't.</aside>
 </section>
 
@@ -423,7 +424,7 @@
       </dl>
     </div>
   </div>
-  <div class="foot"><i>The explorer's sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">That index alone picks foams, because they're so light. But the runner can't be infinitely deep, which puts a floor on toughness, and that removes them. With a modest alpha for the expedition budget, the winners are light softwoods along the grain, like fir and spruce. Real expedition sledges, Amundsen's for example, were wood too, usually ash or hickory. They're made by sawing and steam bending, in small numbers.</aside>
 </section>
 
@@ -446,7 +447,7 @@
     </div>
     <figure class="exhibit" data-photo="kids-kicksled" data-step="1" style="--tilt:-2.5deg;--h:230px;width:340px;justify-self:end;align-self:start;margin:0 -30px 0 0"></figure>
   </div>
-  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">The kids' sled gets its worst load at the bottom of the hill, where the track curves up. The snow holds the front and back of the runner and the kid sits in the middle. The curve adds load: at eight metres per second on a five-metre radius, the kid weighs 2.3 times as much. Again the width is fixed and the depth is free.</aside>
 </section>
 
@@ -468,7 +469,7 @@
       <div class="bauble"><span class="lab">Maximise</span><span class="tex">M = \htmlClass{mk-idx}{\dfrac{\sf^{1/2}}{\Cm\,\rho}}</span></div>
     </div>
   </div>
-  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Same steps, new objective: cost, which is price per kilo times mass. Constraint: the runner must spring back, so the stress stays below the yield strength. The index is root strength over price times density.</aside>
 </section>
 
@@ -519,7 +520,7 @@
       </dl>
     </div>
   </div>
-  <div class="foot"><i>The kids' sled</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">That index also picks wood; polyethylene is only about 200th. But we're making a hundred thousand sleds, and now the process decides. EduPack's cost model gives two and a half to six and a half euros per sled for injection-moulded HDPE, with runners and seat in one piece. A wooden sled needs every part sawn, bent and assembled. So the kids get HDPE, injection moulded.</aside>
 </section>
 
@@ -550,7 +551,7 @@
       <div class="bcell k" data-step="3"><div class="bauble sm"><span class="tex">\dfrac{\sf^{1/2}}{\Cm\rho}</span></div></div>
     </div>
   </div>
-  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">Side by side. The beam is the same every time. What changes is what I want and how the runner fails. Santa: mass and fatigue. Explorer: mass and fracture. Kids: cost and yield. Three questions, three indices.</aside>
 </section>
 
@@ -571,7 +572,7 @@
     </div>
     <p class="lead" style="margin:0"><span data-slot="compare.discussion">One sentence on how the three differ, and at which step the difference decided the material and the process: waiting for data</span></p>
   </div>
-  <div class="foot"><i>Sled runner case study</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes">And three answers. Santa: carbon fibre, decided by the objective, because a kilo is worth almost anything. Explorer: softwood, decided by the constraints, the cold and the toughness floor. Kids: injection-moulded polyethylene, decided by the batch size.</aside>
 </section>
 
@@ -633,7 +634,7 @@
     </div>
     <p class="small" style="margin:0;color:var(--paper)"><strong>Same material, up to nine times less mass.</strong> Bars: energy stored per kilogram. <span data-slot="santa.shapeLimit">How thin the faces can be made: waiting for process data</span></p>
   </div>
-  <div class="foot"><i>Santa's sleigh, in detail</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes"><i>Backup, only if asked.</i> In a solid rectangle only the outer surface at mid-span works at full stress, which gives the one eighteenth. Put the material in two faces and it becomes one sixth; taper the width as well and it's one half. Same material, up to nine times less mass. In practice about three times, with an I-section: about 1.8 kilos.</aside>
 </section>
 
@@ -659,7 +660,7 @@
       <tr><td>All</td><td>Masses, spans, snow pressure</td><td>symbols</td><td><span class="stamp assumed">Open</span></td><td>Not fixed yet. They scale the mass, not the index.</td></tr>
     </table>
   </div>
-  <div class="foot"><i>Backup</i><span class="n"></span></div>
+  <div class="foot"><span class="n"></span></div>
   <aside class="notes"><i>Backup.</i> Every number, with whether it's cited, estimated, assumed or invented.</aside>
 </section>
 
@@ -688,12 +689,12 @@
 
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/three/three.bundle.js"></script>
-<script src="data/results.js?v=27"></script>
-<script src="data/credits.js?v=27"></script>
-<script src="data/charts.js?v=27"></script>
-<script src="js/shaders.js?v=27"></script>
-<script src="js/models.js?v=27"></script>
-<script src="js/world.js?v=27"></script>
-<script src="js/deck.js?v=27"></script>
+<script src="data/results.js?v=29"></script>
+<script src="data/credits.js?v=29"></script>
+<script src="data/charts.js?v=29"></script>
+<script src="js/shaders.js?v=29"></script>
+<script src="js/models.js?v=29"></script>
+<script src="js/world.js?v=29"></script>
+<script src="js/deck.js?v=29"></script>
 </body>
 </html>
