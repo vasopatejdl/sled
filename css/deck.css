@@ -365,3 +365,5 @@ html.bgonly .slide > *:not(.lights) , html.bgonly .lights, html.bgonly #hud { vi
 .kbox { margin-top: 6px; }
 .kbox p { margin: 0; font-size: 26px; }
 .kbox p.small { margin-top: 6px; font-size: 21px; max-width: 760px; }
+.res dd.terms { font-size: 22px; line-height: 1.35; color: var(--paper-2); font-weight: 400; }
+.res dd.terms b { color: var(--paper); }
