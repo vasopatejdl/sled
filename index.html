@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three sleds, one runner · MEC-E1075 case study</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/deck.css?v=16">
+<link rel="stylesheet" href="css/deck.css?v=17">
 </head>
 <body>
 
@@ -215,7 +215,7 @@
   <div class="body" style="grid-template-rows:auto auto auto;gap:30px;align-content:center">
     <div class="derive">
       <div class="row" data-step="1"><div class="tag">Two objectives</div><div class="eq" style="min-height:84px"><span class="tex">\htmlClass{mk-m}{m} = 18U\,\dfrac{E\rho}{\se^{2}}</span><span class="tex">\htmlClass{mk-C}{C} = \htmlClass{mk-Cm}{\Cm}\, m</span><span class="why"><span class="tex">\Cm</span>: price per kilogram.</span></div></div>
-      <div class="row key" data-step="2"><div class="tag">Penalty function</div><div class="eq" style="min-height:84px"><span class="tex">Z = \htmlClass{mk-C}{C} + \alpha\, \htmlClass{mk-m}{m} = (\htmlClass{mk-Cm}{\Cm} + \alpha)\, m</span><span class="why"><span class="tex">\alpha</span>: exchange constant, what a kilogram saved is worth, in €/kg. The units agree: € = € + (€/kg)·kg.</span></div></div>
+      <div class="row key" data-step="2"><div class="tag">Penalty function</div><div class="eq" style="min-height:84px"><span class="tex">Z = \htmlClass{mk-C}{C} + \alpha\, \htmlClass{mk-m}{m} = (\htmlClass{mk-Cm}{\Cm} + \alpha)\, m</span><span class="why"><span class="tex">\alpha</span>, exchange constant: what saving one kilogram is worth in this application, in €/kg.</span></div></div>
     </div>
     <div data-step="3" class="plain">
       <svg viewBox="0 0 1712 290">
@@ -355,7 +355,7 @@
       <p data-step="3">Ice scratches the runner, so I assume a small crack is already there.</p>
       <div data-step="4" class="plain" style="margin-top:2px">
         <div class="fbd" data-kind="bridge" data-free="h" data-support="crest"></div>
-        <p class="small" style="margin-top:8px">The same beam, right way up. Santa landed on a hard roof, so <span class="tex">b</span> and <span class="tex">h</span> were both free. On snow the runner must not sink: <span class="tex">F/(bL_{c}) \le p_{\text{snow}}</span> fixes <span class="tex">b</span> (load over the area touching the snow, <span class="tex">L_{c}</span> the contact length, must stay below the pressure the snow can carry). Only <span class="tex">h</span> is free.</p>
+        <p class="small" style="margin-top:8px">Santa landed on a hard roof, so <span class="tex">b</span> and <span class="tex">h</span> were both free. On snow the runner must not sink: <span class="tex">F/(bL_{c}) \le p_{\text{snow}}</span>, load over contact area below what the snow carries, fixes <span class="tex">b</span>. Only <span class="tex">h</span> is free.</p>
       </div>
     </div>
     <figure class="exhibit" data-photo="polar-sastrugi" data-step="1" style="--tilt:2deg;--h:215px;width:340px;justify-self:end;align-self:start;margin:-150px -30px 0 0"></figure>
@@ -686,12 +686,12 @@
 
 <script src="vendor/katex/katex.min.js"></script>
 <script src="vendor/three/three.bundle.js"></script>
-<script src="data/results.js?v=16"></script>
-<script src="data/credits.js?v=16"></script>
-<script src="data/charts.js?v=16"></script>
-<script src="js/shaders.js?v=16"></script>
-<script src="js/models.js?v=16"></script>
-<script src="js/world.js?v=16"></script>
-<script src="js/deck.js?v=16"></script>
+<script src="data/results.js?v=17"></script>
+<script src="data/credits.js?v=17"></script>
+<script src="data/charts.js?v=17"></script>
+<script src="js/shaders.js?v=17"></script>
+<script src="js/models.js?v=17"></script>
+<script src="js/world.js?v=17"></script>
+<script src="js/deck.js?v=17"></script>
 </body>
 </html>
