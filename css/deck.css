@@ -370,3 +370,4 @@ html.bgonly .slide > *:not(.lights) , html.bgonly .lights, html.bgonly #hud { vi
 .terms-line { position: absolute; left: 104px; right: 104px; bottom: 74px; margin: 0; font-size: 18px; line-height: 1.3; color: var(--paper-2); }
 .terms-line b { color: var(--paper); font-weight: 700; }
 .terms-line { left: 1000px; right: 104px; bottom: 74px; }
+.kbox p.small { max-width: 900px; white-space: nowrap; }
